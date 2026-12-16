@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor Viral — your topic becomes a 1-minute short, no camera</title>
+<meta name="description" content="You don't have to be on screen to have a story short. Give it a topic and record your voice: the AI builds the story with puppets and the program creates the video.">
+<meta property="og:title" content="Motor Viral: your topic becomes a 1-minute short">
+<meta property="og:description" content="No showing your face, no camera and no editor. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/video-mviral/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/video-mviral/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/video-mviral/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/video-mviral/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.tela{position:relative;width:min(250px,78%);aspect-ratio:480/574;margin:0 auto;border-radius:18px;overflow:hidden;border:5px solid #000;background:#000}
+.tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scan .tela img[data-at],.scan .pilha img[data-at]{opacity:0}
+.scan .tela img[data-at].on,.scan .pilha img[data-at].on{opacity:1}
+.porq{position:absolute;right:10px;top:8px;width:54px;height:54px;border-radius:50%;background:#FACC15;color:#1a1206;display:grid;place-items:center;font:800 2rem Sora,sans-serif}
+.scan .porq[data-at]{opacity:0;transform:scale(.3)}.scan .porq.on{opacity:1;transform:none}
+.regua{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 0}
+.regua i{font:700 .78rem Sora,sans-serif;text-align:center;background:var(--fill);color:var(--tinta);border-radius:6px;padding:.3em 0}
+.bal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem;margin-top:6px}
+.bal.perg{border-color:var(--amb);font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.trio figure{margin:0;border-radius:8px;overflow:hidden}.trio img{display:block;width:100%;height:auto}
+.barras{display:grid;gap:8px;margin:16px 0 10px}
+.barras p{display:grid;grid-template-columns:52px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:.9rem}
+.barras i{display:block;height:18px;border-radius:5px;background:#B45CFF;width:var(--v);transform-origin:left}
+.scan .barras i[data-at]{transform:scaleX(0);transition:transform .9s}.scan .barras i.on{transform:none}
+.barras b{font:800 1.1rem Sora,sans-serif;text-align:right}
+.scan .c-l,.c-pista .lbl{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--txt)}
+.leg{text-align:center;font:800 1.15rem/1.5 Sora,sans-serif;margin-top:12px}
+.leg span{padding:0 .1em}
+.scan .leg span.cur{color:var(--tinta);background:var(--fill);border-radius:5px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par figure{margin:0}.par figure>img{display:block;width:100%;height:auto;border-radius:10px}
+.par figcaption{font:700 .85rem Sora,sans-serif;margin-top:6px;color:var(--mut)}
+.pilha>span{position:relative;display:block;aspect-ratio:480/574;border-radius:10px;overflow:hidden;background:#0a1020}
+.pilha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pilha figcaption{text-align:right}
+.linha{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:8px 0 10px}
+.linha i{height:8px;border-radius:4px;background:var(--fill)}
+.q-img{align-self:center}
+.comp{display:grid;gap:8px;margin-top:8px}.comp p{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;font-size:.9rem;margin:0}.comp i{display:block;height:16px;border-radius:4px;background:var(--fill)}
+.v-short{position:relative;width:min(340px,100%);aspect-ratio:9/16;margin-top:26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.v-short iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.questao .fonte{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎬 Motor Viral</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">4 pieces</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#video">Video</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Motor Viral</span> <span class="esp">The kit that turns a topic into a story short, with puppet characters</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">You stay off camera.</span> <span class="l">The AI builds the story.</span> <span class="l"><em>You get a 1-minute short.</em></span></span>
+</h1>
+<p class="lead">This kit turns your topic into a 1-minute vertical video, with puppet characters, a moving camera and captions. You pick the topic and record the voice. The AI researches, writes and builds a story that makes people want to know the ending. The program creates the video on your computer, with no camera and no video editor.</p>
+</div>
+<figure class="f2"><img alt="Motor Viral banner: your topic becomes a 1-minute short" height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+<a class="btn ghost" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Watch a short</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit is free, requires no coding and doesn't guarantee views.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You need Codex or Claude Code (subscription) and your recorded voice.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The sample film is 59 seconds long and was made without a graphics card.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Puppet characters in top hats and a doctor in glasses leap out of a phone screen, next to a microphone" height="619" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You pick a topic, record your voice, and get a story short that's ready to post.</strong> Motor Viral is a free kit for anyone who wants to make short videos without showing their face. It includes:</p>
+<ul class="tres-j">
+<li><b>the recipe</b>: how to start, what to show, and where to end a 1-minute story;</li>
+<li><b>the prompt for the AI</b>: the AI researches the case, writes the lines, and puts the scenes together;</li>
+<li><b>the program</b>: it draws the characters and backgrounds, syncs the captions to your voice, and creates the video.</li>
+</ul>
+<p class="mut">You need Codex or Claude Code, which are AIs that work with files on your computer, and a voice recording for each line.</p>
+<h2 style="margin-top:44px">Made with code, with no AI video generator</h2>
+<p class="sub">An AI video generator invents each scene from scratch, so a character can change from one clip to the next. Here, the AI writes the instructions and the program does the drawing. The character stays the same from start to finish. Is one scene wrong? You ask to change just that one.</p>
+<p class="analogia"><b>Like in everyday life:</b> a puppet theater. The AI writes the play and says who comes on stage, when, and with what expression. The program is the stage: it follows the script and moves the puppets exactly the same way every time.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It's for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Woman records her voice on a microphone at home, with her laptop camera covered" class="quem-img" height="507" loading="lazy" src="../assets/quem-sem-aparecer.jpg" width="760"/>
+<h3>You want a channel without showing your face</h3>
+<p>You have things to say, but you keep putting it off because you don't want to film yourself. Here, the cartoon characters are on screen. All you add is your voice.</p>
+<p class="usa">Uses: <b>the ready-made prompt</b> and <b>your phone's voice recorder</b></p></article>
+<article class="pub"><img alt="Teacher shows a phone held upright to three curious students" class="quem-img" height="507" loading="lazy" src="../assets/quem-professor.jpg" width="760"/>
+<h3>You explain things to others</h3>
+<p>A class, a talk, a training session. You want to tell a true story in a way that holds the group's attention for 1 minute, with a source for every fact.</p>
+<p class="usa">Uses: <b>the recipe</b> and <b>the fact list</b></p></article>
+<article class="pub"><img alt="Developer looks at a cartoon character in a 3D scene on the screen" class="quem-img" height="507" loading="lazy" src="../assets/quem-dev.jpg" width="760"/>
+<h3>You code and want to create your own style</h3>
+<p>The drawings, sets, and music are open source. You can change the characters, create new places, and make a series that looks like you.</p>
+<p class="usa">Uses: <b>the program</b> and <b>the playbook</b></p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="The kit's 6 steps: you pick the topic, the AI does the research, you record the voice, the AI builds the scenes, the program creates the video, you post it" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From topic to video in 5 steps</h2>
+<p class="sub">You decide, record, and approve. The AI and the program handle the desk work.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>You pick the topic</h3></header>
+<div class="quem"><span class="tag">You</span><p>Describe the subject in one sentence. It works best with a real case where someone did something that looked like a mistake.</p></div>
+<p class="porque"><span>Why</span> When something looks wrong, people ask "but why?" and stick around for the answer.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>The AI researches and writes the lines</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It looks up the facts, notes where each one came from, and writes about 14 short lines, in the order the recipe sets.</p></div>
+<div class="quem"><span class="tag">You</span><p>Read them, check the sources, and fix anything that doesn't sound like you.</p></div>
+<p class="porque"><span>Why</span> Changing a sentence now is quick. Once the voice is recorded, it's a hassle.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>You record the voice</h3></header>
+<div class="quem"><span class="tag">You</span><p>Record one audio clip for each line, on your phone or computer. If you like, use a voice program of your choice.</p></div>
+<div class="quem"><span class="tag prog">The program</span><p>It joins the clips and marks the timing of each word, so the captions keep pace with the voice.</p></div>
+<p class="porque"><span>Why</span> The voice sets the pace: characters, camera, and captions all follow its timing.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>The AI builds the scenes and shows you frames</h3></header>
+<div class="quem"><span class="tag ia">The AI</span><p>It picks the setting, characters, facial expressions, and camera moves. Then it creates a few still images for you to see.</p></div>
+<div class="quem"><span class="tag">You</span><p>Take a look and ask for changes: "he should look angry here," "the door is covering the face."</p></div>
+<p class="porque"><span>Why</span> Checking still images is quick. That way you get it right before creating the whole video.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>The program creates the video</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>It draws every frame, combines the voice and music, and delivers a vertical video file in the size social media apps ask for.</p></div>
+<div class="quem"><span class="tag">You</span><p>Watch it all the way through, with the sound on, and post it to your account.</p></div>
+<p class="porque"><span>Why</span> The kit doesn't post anything on its own. You have the final say.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 4 pieces</p>
+<h2>What makes people want to see the ending</h2>
+<p class="sub">The recipe combines four pieces. Each animation below uses real images from a film made with the kit: the story of the doctor who told his colleagues to wash their hands, in Vienna, in 1847.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan c-comeco" data-cena="6" data-ms="800"><div class="ctl"><span>The first 3 seconds</span><button data-btn="" type="button">Pause</button></div>
+<div class="tela"><img alt="Doctors in top hats, red with anger, behind the doctor holding a basin" height="574" loading="lazy" src="../assets/cena-comeco.jpg" width="480"/><b class="porq" data-at="4">?</b></div>
+<div class="regua"><i data-at="1">1 s</i><i data-at="2">2 s</i><i data-at="3">3 s</i></div>
+<p class="bal" data-at="1">He told the doctors to wash their hands,</p>
+<p class="bal" data-at="3">and the doctors were furious.</p>
+<p class="bal perg" data-at="4">Why would anyone get mad about that?</p>
+</div>
+<div class="jl-txt">
+<p class="num">Piece 1</p>
+<h3>An opening that looks like a mistake</h3>
+<p class="bom">It makes people stop scrolling.</p>
+<p>The first sentence says something that doesn't add up. The first frame already shows the fight, so it makes sense even with the sound off. The question pops into the viewer's head on its own, and the film doesn't answer it yet.</p>
+<p class="analogia"><b>Like in everyday life:</b> someone walks in and says "I got fired for doing good work." You won't leave before hearing the rest.</p>
+<ul class="chips"><li>from 0 to 3 seconds</li><li>a fight in the very first image</li><li>no introduction</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-pista" data-cena="5" data-ms="1300"><div class="ctl"><span>Mothers who died, out of every 100</span><button data-btn="" type="button">Pause</button></div>
+<div class="trio">
+<figure data-at="1"><img alt="April candle board: 18 blown out" height="574" loading="lazy" src="../assets/cena-abril.jpg" width="480"/></figure>
+<figure data-at="2"><img alt="June candle board: 2 blown out" height="574" loading="lazy" src="../assets/cena-junho.jpg" width="480"/></figure>
+<figure data-at="3"><img alt="July candle board: 1 blown out" height="574" loading="lazy" src="../assets/cena-julho.jpg" width="480"/></figure>
+</div>
+<div class="barras">
+<p><span>April</span><i data-at="1" style="--v:100%"></i><b data-at="1">18</b></p>
+<p><span>June</span><i data-at="2" style="--v:11%"></i><b data-at="2">2</b></p>
+<p><span>July</span><i data-at="3" style="--v:5.5%"></i><b data-at="3">1</b></p>
+</div>
+<p class="lbl" data-at="4">In May, he put a basin of chlorine by the door.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Piece 2</p>
+<h3>A clue you can see</h3>
+<p class="bom">It lets people figure things out without being told.</p>
+<p>The explanation becomes a picture. The dirt no one could see is a purple glow on the hands. The deaths are candles going out on a board. Viewers see the change, put the pieces together, and get it on their own.</p>
+<p class="analogia"><b>Like in everyday life:</b> a pencil mark on the wall shows how much a child has grown. No one needs to read a chart.</p>
+<ul class="chips"><li>one color for each idea</li><li>the clue changes 3 times</li><li>makes sense without sound</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-camera" data-cena="9" data-ms="620"><div class="ctl"><span>The camera follows the hands</span><button data-btn="" type="button">Pause</button></div>
+<div class="tela">
+<img alt="Hands with a purple glow in the autopsy room" data-at="0" height="574" loading="lazy" src="../assets/cena-maos-1.jpg" width="480"/>
+<img alt="The same hands reach the door" data-at="2" height="574" loading="lazy" src="../assets/cena-maos-2.jpg" width="480"/>
+<img alt="The hands enter the mother's room" data-at="4" height="574" loading="lazy" src="../assets/cena-maos-3.jpg" width="480"/>
+<img alt="The hands touch the bed; the mother has a fever" data-at="6" height="574" loading="lazy" src="../assets/cena-maos-4.jpg" width="480"/>
+</div>
+<p class="leg"><span data-at="1">They</span> <span data-at="2">leave</span> <span data-at="3">the</span> <span data-at="4">autopsy</span> <span data-at="5">and</span> <span data-at="6">go</span> <span data-at="7">deliver</span> <span data-at="8">babies.</span></p>
+</div>
+<div class="jl-txt">
+<p class="num">Piece 3</p>
+<h3>A moving camera and captions that keep pace</h3>
+<p class="bom">It keeps the screen from ever sitting still.</p>
+<p>The characters are flat drawings inside a set with depth. The camera goes through doors, climbs stairs, and moves in close to faces. The captions show a few words at a time and light up the one being spoken.</p>
+<p class="analogia"><b>Like in everyday life:</b> it's a guided tour. You follow the guide from room to room, and they point out what to look at.</p>
+<ul class="chips"><li>camera always moving</li><li>2 or 3 words at a time</li><li>each word lights up as it's said</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan c-fim" data-cena="7" data-ms="850"><div class="ctl"><span>From first second to last</span><button data-btn="" type="button">Pause</button></div>
+<div class="par">
+<figure><img alt="Start of the film: the doctor and the basin" height="574" loading="lazy" src="../assets/cena-comeco.jpg" width="480"/><figcaption>0 s</figcaption></figure>
+<figure class="pilha"><span><img alt="An injured hand" data-at="3" height="574" loading="lazy" src="../assets/cena-fim-1.jpg" width="480"/><img alt="The wound gets infected" data-at="4" height="574" loading="lazy" src="../assets/cena-fim-2.jpg" width="480"/><img alt="The whole hand with the purple glow" data-at="5" height="574" loading="lazy" src="../assets/cena-fim-3.jpg" width="480"/></span><figcaption>58 s</figcaption></figure>
+</div>
+<div class="linha"><i data-at="0"></i><i data-at="1"></i><i data-at="2"></i><i data-at="3"></i><i data-at="4"></i><i data-at="5"></i></div>
+<p class="bal perg" data-at="6">The hand from the start returns at the end.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Piece 4</p>
+<h3>An ending that changes the opening</h3>
+<p class="bom">It makes people want to watch again.</p>
+<p>The film opens with hands and closes with one hand: the doctor who told others to wash died from an infected wound, right on his hand. The last word is the reveal. Then the video ends, with no moral and no request to subscribe.</p>
+<p class="analogia"><b>Like in everyday life:</b> a good joke ends on the last word. Explaining it afterward ruins it.</p>
+<ul class="chips"><li>reveal in the last few seconds</li><li>ends at its strongest point</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Opening that looks like a mistake</th><th>Clue you can see</th><th>Camera and captions</th><th>Ending that changes the opening</th></tr></thead>
+<tbody>
+<tr><th>When it shows up</th><td>from 0 to 3 seconds</td><td>in the middle, more than once</td><td>the whole film</td><td>in the last few seconds</td></tr>
+<tr><th>What it does</th><td>makes people stop</td><td>lets them figure it out</td><td>keeps the screen from sitting still</td><td>makes them want to rewatch</td></tr>
+<tr><th>In the doctor film</th><td>handwashing makes the doctors furious</td><td>18, 2, and 1 candles blown out</td><td>the hands go from autopsy to childbirth</td><td>he dies from a wound on his hand</td></tr>
+<tr><th>In the Dona Cida film</th><td>she bets everything on the worst horse</td><td>the tower blinks seven times</td><td>the camera climbs the hill to the tower</td><td>the telegraph taps seven times</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut" style="margin-top:14px">"Dona Cida's Mirror" is the second film made with the kit. It's a made-up story, 52 seconds long.</p>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Key questions</p>
+<h2>What you should know before betting on this</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Does this guarantee views?</h3>
+<p class="sub">No. The kit does not guarantee views. We chose this format because it did very well on someone else's channel. Another channel's results are not a promise for yours.</p>
+<div class="duas">
+<div class="bloco">
+<h3>What we measured on that channel</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>34 million views</strong><span>is what the short we used as a model had on December 13, 2026.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>0.25 million</strong><span>was the median for 15 meme videos. The median is the middle value: half are above it, half below.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>7.8 million</strong><span>was the median for 35 explained stories on the same channel.</span></div></li>
+</ul>
+<div class="comp" role="img" aria-label="Comparison of medians: 0.25 million for memes and 7.8 million for stories"><p><span>Memes</span><i style="width:3.2%"></i></p><p><span>Stories</span><i style="width:100%"></i></p></div>
+<p class="fonte mut">Source: public YouTube counts, checked on December 13, 2026.</p>
+</div>
+<div class="bloco">
+<h3>What this does not prove</h3>
+<ul class="lista">
+<li><div><strong>That the format was the only cause.</strong><span>Topic, audience, and timing matter too. And only the channel owner can see how far people watch.</span></div></li>
+<li><div><strong>That it still works as well.</strong><span>The newest videos on that channel are far below these numbers.</span></div></li>
+<li><div><strong>That it will happen to you.</strong><span>The kit gives you the video. Topic, consistency, and luck are not part of it.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> the cake recipe that packs your neighbor's bakery helps you make a good cake. It doesn't bring the line of customers with it.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Will it look like a story the AI made up?</h3>
+<p class="sub">It can, if you skip the research. That's why the kit asks for a real case and a list of sourced facts before the first line.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Three frames from the film with the death figures: 10 versus 4 out of every 100, then 18 and 1 out of every 100" height="640" loading="lazy" src="../assets/q-fatos.jpg" width="1080"/></figure>
+<div class="bloco">
+<h3>How the film about the doctor did it</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Each line points to the fact and the source.</strong><span>The list comes with the kit, so you can use it as a model.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>What was dramatized is noted in writing.</strong><span>The line "A gentleman's hand is not dirty!" sums up the attitude of the time. It is not a quote.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>What isn't known isn't stated as fact.</strong><span>The film says he lost his position, but it doesn't say why.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it's like keeping the receipt. When someone in the comments doubts you, you show where it came from.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Can you tell another story, set somewhere else?</h3>
+<p class="sub">Yes. The two finished films use the same program: one takes place in a hospital in Vienna, the other in a village with a horse race.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Three frames: the maternity ward in Vienna, a boy with a mirror in the church tower, and horse number seven" height="640" loading="lazy" src="../assets/q-mundos.jpg" width="1080"/></figure>
+<div class="bloco">
+<h3>What's ready to use and what takes more work</h3>
+<ul class="lista">
+<li><div><strong>Fast: use what's already there.</strong><span>You can change the colors, clothes, and positions of the characters, expressions, gestures, street, room, hallway, village, and racetrack.</span></div></li>
+<li><div><strong>Slower: create a new place.</strong><span>A ship or a spacecraft is not in the kit. The AI draws it in code, and you check images along the way until it looks good.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> it's a box of building blocks. With the pieces in the box, you build fast. If you need a new piece, someone has to make it.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need, and what the kit doesn't promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>You need</h3>
+<ul class="lista sim">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Codex or Claude Code, with your own subscription.</strong><span>The kit is free. You pay for the subscription separately, straight to the AI company. Check the current price on its website.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A computer with three free programs.</strong><span>Node (runs the kit), Chrome or Chromium (draws the scenes), and ffmpeg (joins picture and sound). The AI checks what's missing and installs it once you say yes.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A voice recording for each line.</strong><span>You can use your phone in a quiet place. You don't appear on screen, but someone has to speak.</span></div></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>No graphics card needed.</strong><span>Both films were made using only the processor.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>The kit doesn't promise</h3>
+<ul class="lista">
+<li><div><strong>Views.</strong><span>The kit can't guarantee your video will go viral. It helps you tell a story well.</span></div></li>
+<li><div><strong>A finished video in one click.</strong><span>You read the lines, record them, look over the frames, and ask for fixes.</span></div></li>
+<li><div><strong>The same speed on every computer.</strong><span>The 59-second film took 2 to 3 minutes to generate on a powerful 20-core machine. An ordinary computer takes longer.</span></div></li>
+<li><div><strong>That it's been tested on everything.</strong><span>It was tested on Linux, in December 2026. It hasn't been tested on Windows or Mac yet.</span></div></li>
+<li><div><strong>To publish for you.</strong><span>It gives you the video file. Posting it online is up to you.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Codex or Claude Code in an empty folder of your own.</p></li>
+<li><p>Paste the prompt and replace the part in brackets with your topic. No ideas? Leave it as is: the AI will suggest three.</p></li>
+<li><p>Read the lines it writes, record your voice, and approve the frames. At the end, it tells you where the video is.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>The text is for the AI. You just copy it and change the topic.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">I want to make a vertical story short, about 1 minute long, with the Motor Viral kit: https://github.com/inematds/video-mviral
+
+My topic: [write your subject here, or delete this and suggest three real cases]
+
+Read the README, the story recipe, and the new story prompt that come with the kit. Explain to me in plain language what is going to happen. Check what is missing on my computer and don't install anything until I say yes.
+
+Then follow this order and stop for my approval at each step:
+1. Research the case and show me the facts with a link to each source. Tell me what is dramatized.
+2. Write the lines using the recipe: an opening that looks like a mistake, a clue you can see, an ending that changes the opening.
+3. Tell me how to record my voice, one recording per line, and wait for my audio files.
+4. Build the scenes, show me still frames, and fix whatever I ask.
+5. Render the video, check that the captions keep up with the voice, and tell me where the file is.
+
+Use only my subscription, with no outside paid service. Don't copy characters, scenes, or text from other people's videos. Don't publish anything.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to understand, without installing?</h3><p class="mut">See the <a href="#jeitos">4 pieces of the story</a>. The recipe even works for videos shot on a phone.</p></div>
+<div class="bloco"><h3>Where do you download it?</h3><p class="mut">There is no installer: the AI downloads the kit from the repository, the project's public folder. The address is <a href="https://github.com/inematds/video-mviral" target="_blank" rel="noopener">github.com/inematds/video-mviral</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/video-mviral/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/video-mviral/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (in Portuguese).</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+
+
+
+<section id="video"><div class="wrap">
+<p class="kicker">Video</p>
+<h2>Watch a short made with the kit</h2>
+<p class="sub">The story of Dr. Semmelweis, in 59 seconds. Notice the 4 pieces: the opening, the clue, the camera and the ending.</p>
+<div class="v-short">
+<iframe src="https://www.youtube-nocookie.com/embed/e_IlV-Tsaxo" title="Motor Viral short: the doctor who told people to wash their hands" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="mut" style="margin-top:14px"><a href="https://www.youtube.com/shorts/e_IlV-Tsaxo" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>What we measured in the kit’s videos</h2>
+<div class="numeros">
+<div class="numero"><b>59 s</b><span>is how long the doctor video runs. Dona Cida’s is 52 seconds.</span></div>
+<div class="numero"><b>14 lines</b><span>of dialogue in each video: 197 words in the doctor one and 183 in Dona Cida’s.</span></div>
+<div class="numero"><b>2 to 3 min</b><span>is what it took to generate the 59-second video on a 20-core machine.</span></div>
+<div class="numero"><b>0</b><span>graphics cards used to generate the videos.</span></div>
+</div>
+<p class="sub fonte">Measured on December 13, 2026, on Linux. The facts in the doctor video and their sources are in the <a href="https://github.com/inematds/video-mviral/blob/main/roteiro/FATOS.md" target="_blank" rel="noopener">fact list</a> (in Portuguese).</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you start</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. You talk to the AI in plain English. It works on the files, and you approve the text, the voice, and the images.</p></details>
+<details><summary>I don't like my voice. Now what?</summary><p>Someone else can record it, with their permission, or you can use a voice program you already know. The kit just needs one audio file for each line.</p></details>
+<details><summary>Can I make it in another language?</summary><p>Yes. You write the lines and record the voice in any language you like. The two sample films are in Portuguese.</p></details>
+<details><summary>Can I use the characters on my channel?</summary><p>Yes. The code is open, under the MIT license. It lets you use, change, and publish it, even on a channel that makes money, as long as you keep the license notice with the code.</p></details>
+<details><summary>Can I remake a famous video I saw?</summary><p>Borrow the structure, not the work itself. A strange opening, a clue, and a twist are free for anyone to use. The characters, drawings, text, and plot belong to whoever created them.</p></details>
+<details><summary>I got a line wrong after the video was done. Did I lose everything?</summary><p>No. You record just that line again, the AI fixes the timing, and the program creates the video again.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>What story would you tell in 1 minute if you didn't have to show your face?</h2>
+<p>The Motor Viral kit is free at inema.club, right on the web.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and start</a></div>
+<p class="tresv"><a href="https://github.com/inematds/video-mviral/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a><a href="https://github.com/inematds/video-mviral" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Motor Viral · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/video-mviral" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='video-mviral-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

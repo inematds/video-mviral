@@ -1,0 +1,37 @@
+{
+  "tempos": "tempos.json",
+  "semente": 12,
+  "cores": {"parede":"#23788b", "nevoa":"#5197af", "pista":"#FACC15"},
+  "personagens": {
+    "lia": {"modelo":"tranca", "cor":"#37c4bb", "cabelo":"#40243a", "gesto":"chave", "alvos":[[-42,-55],[75,-104]]}
+  },
+  "legendas": {
+    "f01": "Lia parou|no corredor.|Onde estava|a chave?",
+    "f02": "Olhou para|a esquerda,|depois para|a direita.",
+    "f03": "A chave|estava na|mão dela|o tempo todo!"
+  },
+  "marcos": {"f02":[[0.32,4],[0.88,8]], "f03":[[0.48,5]]},
+  "planos": [
+    {
+      "fala": "f01", "cenario": "corredor",
+      "camera": {"chaves":[[0,[0,1.7,6.4,0,1.2,0]], [1,[0,1.6,5.8,0,1.3,0]]]},
+      "acoes": [{"ator":"lia", "expressao":"preocupado", "pos":{"chaves":[[0,[-0.5,0,-2]], [0.55,[-0.3,0,0]]]},
+                 "passo":{"chaves":[[0,1],[0.42,1],[0.55,0]]}}]
+    },
+    {
+      "fala": "f02", "cenario": "corredor",
+      "camera": [0,1.6,5.8,0,1.3,0],
+      "acoes": [{"ator":"lia", "pos":[-0.3,0,0], "expressao":"preocupado",
+                 "olhar":{"chaves":[[0,0],[0.32,-1],[0.55,-1],[0.88,1]]},
+                 "cabeca":{"chaves":[[0,0],[0.32,-0.2],[0.55,-0.2],[0.88,0.2]]}}]
+    },
+    {
+      "fala": "f03", "cenario": "corredor",
+      "camera": {"chaves":[[0,[0,1.6,5.8,0,1.3,0]], [1,[0.09,1.7,5.35,0.09,1.45,0]]]},
+      "acoes": [{"ator":"lia", "pos":[-0.3,0,0], "olhar":1,
+                 "baixar":{"chaves":[[0,0],[0.48,-63]]},
+                 "expressao":{"chaves":[[0,"preocupado"],[0.32,"chocado"],[0.56,"feliz"]]}}],
+      "sons": [[0.48,"chave"]]
+    }
+  ]
+}
