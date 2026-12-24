@@ -46,6 +46,28 @@ Usa solo mi suscripción, sin ningún servicio pagado aparte. No copies personaj
 - No trae todos los escenarios listos. Un lugar nuevo (un barco, por ejemplo) la IA tiene que dibujarlo con código.
 - Todavía no se ha probado en Windows ni en Mac.
 
+## Qué incluye el kit
+
+Este kit te ayuda a transformar un tema y tu voz grabada en un video corto de historia, con muñecos y subtítulos, sin mostrar la cara y sin editor de video. Para eso, recibes lo siguiente:
+
+**Para hacer tu video**
+
+- **[Instrucción para una historia nueva (en portugués)](prompts/nova-historia.md)**: orienta a tu IA para investigar el caso, escribir las frases, armar las escenas y esperar tu sí en cada etapa.
+- **[Receta de la historia (en portugués)](ANALISE.md)**: muestra cómo empezar, qué pista dejar en pantalla y dónde poner el giro en una historia de cerca de 1 minuto.
+- **[Motor de dibujo](motor/motor.js)**: dibuja muñecos, escenarios y subtítulos, mueve la cámara y crea la música y los ruidos de cada escena.
+- **[Catálogo de escenas (en portugués)](motor/README.md)**: lista los escenarios, personajes, gestos, cámaras y sonidos que la IA puede usar para armar tu historia.
+- **[Sincronizador de voz y subtítulos](ferramentas/sincronizar.py)**: une tus grabaciones en una narración y marca el momento de cada palabra, por transcripción o por estimación.
+- **[Generador de cuadros y vista previa](ferramentas/render.mjs)**: genera imágenes fijas para que revises las escenas, o una vista previa en video todavía sin tu voz.
+- **[Finalizador del video](ferramentas/finalizar.sh)**: genera el video en vertical con tu voz, baja la música mientras hablas y crea una hoja de miniaturas.
+
+**Lo que viene incluido**
+
+- **[Tres historias de ejemplo](motor/)**: muestra las escenas, los subtítulos y los tiempos de una historia de 10 segundos y de dos películas de casi 1 minuto, sin la voz.
+- **[Modelo de datos con fuente (en portugués)](roteiro/FATOS.md)**: muestra, frase por frase, el dato y la fuente de una de las películas, y avisa qué frase es una escenificación.
+- **[Playbook paso a paso (en portugués)](PLAYBOOK.md)**: enseña el camino de la carpeta vacía al video listo, con comandos, revisiones y correcciones de errores comunes.
+- **[Pruebas del kit](tests/kit.py)**: revisa, en una copia temporal, si las historias, la sincronización y el video final funcionan en tu computadora.
+- **[Voz sintética opcional](voz/gerar.py)**: crea un audio por frase, si ya tienes un servicio de voz compatible y una grabación de referencia autorizada.
+
 ---
 
 ## Instalación técnica

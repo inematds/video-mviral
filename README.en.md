@@ -46,6 +46,28 @@ Use only my subscription, with no outside paid service. Don't copy characters, s
 - It doesn't come with every set ready. For a new place (a ship, for example), the AI has to draw it in code.
 - It hasn't been tested on Windows or Mac yet.
 
+## What’s in the kit
+
+This kit helps you turn a topic and your recorded voice into a story short, with characters and captions, without showing your face and without a video editor. Here’s what you get:
+
+**To make your video**
+
+- **[New story prompt (in Portuguese)](prompts/nova-historia.md)**: guides your AI to research the case, write the lines, put the scenes together, and wait for your OK at each step.
+- **[Story recipe (in Portuguese)](ANALISE.md)**: shows how to start, what clue to leave on screen, and where to put the twist in a story of about 1 minute.
+- **[Drawing engine](motor/motor.js)**: draws the characters, backgrounds, and captions, moves the camera, and creates the music and sound effects for each scene.
+- **[Scene catalog (in Portuguese)](motor/README.md)**: lists the settings, characters, gestures, camera moves, and sounds the AI can use to put your story together.
+- **[Voice and caption syncer](ferramentas/sincronizar.py)**: joins your recordings into one narration and marks the timing of each word, by transcription or by estimate.
+- **[Frame and preview generator](ferramentas/render.mjs)**: creates still images so you can check the scenes, or a video preview that doesn't have your voice yet.
+- **[Video finisher](ferramentas/finalizar.sh)**: creates the vertical video with your voice, lowers the music while you speak, and makes a thumbnail sheet.
+
+**What comes with it**
+
+- **[Three example stories](motor/)**: shows the scenes, captions, and timing of a 10-second story and two films of almost 1 minute, without the voice.
+- **[Sourced facts template (in Portuguese)](roteiro/FATOS.md)**: shows, line by line, the fact and the source for one of the films, and flags which sentence is dramatized.
+- **[Step-by-step playbook (in Portuguese)](PLAYBOOK.md)**: teaches the path from an empty folder to a finished video, with commands, checks, and fixes for common errors.
+- **[Kit tests](tests/kit.py)**: checks, in a temporary copy, whether the stories, the syncing, and the final video work on your computer.
+- **[Optional synthetic voice](voz/gerar.py)**: creates one audio clip for each line, if you already have a compatible voice service and an authorized reference recording.
+
 ---
 
 ## Technical installation

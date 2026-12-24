@@ -46,6 +46,28 @@ Use só a minha assinatura, sem serviço pago por fora. Não copie personagem, c
 - Não traz todo cenário pronto. Lugar novo (um navio, por exemplo) a IA precisa desenhar em código.
 - Ainda não foi testado em Windows nem em Mac.
 
+## O que vem no kit
+
+Este kit serve para transformar um tema e a sua voz gravada num vídeo curto de história, com bonecos e legenda, sem mostrar o rosto e sem editor de vídeo. Para isso, você recebe:
+
+**Para fazer o seu vídeo**
+
+- **[Pedido de história nova](prompts/nova-historia.md)**: orienta a sua IA a pesquisar o caso, escrever as falas, montar as cenas e esperar o seu sim em cada etapa.
+- **[Receita da história](ANALISE.md)**: mostra como começar, que pista deixar na tela e onde colocar a virada numa história de cerca de 1 minuto.
+- **[Motor de desenho](motor/motor.js)**: desenha bonecos, cenários e legenda, move a câmera e cria a música e os ruídos de cada cena.
+- **[Catálogo de cenas](motor/README.md)**: lista os cenários, personagens, gestos, câmeras e sons que a IA pode usar para montar a sua história.
+- **[Sincronizador de voz e legenda](ferramentas/sincronizar.py)**: junta as suas gravações numa narração e marca o tempo de cada palavra, por transcrição ou por estimativa.
+- **[Gerador de quadros e prévia](ferramentas/render.mjs)**: gera imagens paradas para você conferir as cenas, ou uma prévia em vídeo ainda sem a sua voz.
+- **[Finalizador do vídeo](ferramentas/finalizar.sh)**: gera o vídeo vertical com a sua voz, abaixa a música durante a fala e cria uma folha de miniaturas.
+
+**O que vem junto**
+
+- **[Três histórias de exemplo](motor/)**: mostra as cenas, legendas e tempos de uma história de 10 segundos e de dois filmes de quase 1 minuto, sem a voz.
+- **[Modelo de fatos com fonte](roteiro/FATOS.md)**: mostra, fala por fala, o fato e a fonte de um dos filmes, e avisa qual frase é encenação.
+- **[Playbook passo a passo](PLAYBOOK.md)**: ensina o caminho da pasta vazia ao vídeo pronto, com comandos, conferências e correções de erros comuns.
+- **[Testes do kit](tests/kit.py)**: confere, numa cópia temporária, se as histórias, a sincronia e o vídeo final funcionam no seu computador.
+- **[Voz sintética opcional](voz/gerar.py)**: cria um áudio por fala, se você já tiver um serviço de voz compatível e uma gravação de referência autorizada.
+
 ---
 
 ## Instalação técnica
