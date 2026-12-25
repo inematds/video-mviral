@@ -584,6 +584,29 @@
 </div>
 </div></section>
 
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são grátis. Você precisa da assinatura do Codex ou do Claude Code, paga à parte; confira o preço no site oficial. Com a sua voz gravada, o kit não cobra por uso: o vídeo é gerado no seu computador, e o que se gasta é o limite do seu plano.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Pesquisa o caso, escreve as falas, monta as cenas e corrige o que você pedir. Cada pedido gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Desenha bonecos e cenários, cria música e ruídos, acerta a legenda com a voz e gera o vídeo. Roda no seu computador, sem gastar o plano.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>Nenhuma é obrigatória. A voz sintética é opcional e só funciona com serviço compatível com o inemavox. Usou outro? Gere os áudios por fora; ele pode cobrar.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Pesquisar o caso e listar os fatos com fonte</td><td data-l="Quem faz">🧠 Codex ou Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Escrever as falas pela receita</td><td data-l="Quem faz">🧠 Codex ou Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Gravar a voz, um áudio por fala</td><td data-l="Quem faz">🙋 você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Criar a voz por um serviço, se você não quiser gravar todas as falas (opcional)</td><td data-l="Quem faz">🔌 serviço de voz compatível com o inemavox, que você já tenha</td><td data-l="O que gasta">pode cobrar por uso</td><td data-l="Onde se troca o modelo">não escolhe modelo; <code>VOZ_API</code>, <code>VOZ_REF</code> e <code>VOZ_JOBS</code> ligam o serviço, e <code>VOZ_NOME</code> escolhe a voz</td></tr>
+<tr><td data-l="Etapa">Juntar a voz e marcar o tempo de cada palavra</td><td data-l="Quem faz">⚙️ programa no seu computador</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo"><code>WHISPER_MODEL</code>, se usar o Whisper local; com <code>--estimar</code>, não usa modelo</td></tr>
+<tr><td data-l="Etapa">Montar as cenas e corrigir o que você pedir</td><td data-l="Quem faz">🧠 Codex ou Claude Code</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Gerar quadros parados para você conferir</td><td data-l="Quem faz">⚙️ programa no seu computador</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Gerar o vídeo final com voz e música</td><td data-l="Quem faz">⚙️ programa no seu computador</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Na voz por serviço, só o endereço não basta: <code>VOZ_REF</code> é uma gravação de voz autorizada, enviada ao serviço, e <code>VOZ_JOBS</code> é a pasta de tarefas dele, visível no seu computador (veja docs/TECNICO.md).</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
 <h2>O que você precisa ter, e o que o kit não promete</h2>

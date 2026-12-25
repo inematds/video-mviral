@@ -46,6 +46,14 @@ Use only my subscription, with no outside paid service. Don't copy characters, s
 - It doesn't come with every set ready. For a new place (a ship, for example), the AI has to draw it in code.
 - It hasn't been tested on Windows or Mac yet.
 
+## How much it costs
+
+The guide and the kit are free. You need a Codex or Claude Code subscription, paid separately; check the price on the official website. With your own voice recorded, the kit doesn't charge per use: the video is generated on your computer, and what gets used up is your plan's limit.
+
+- **🧠 AI:** It researches the case, writes the lines, puts the scenes together, and fixes whatever you ask. Each request uses up your plan's limit.
+- **⚙️ Software, no AI:** It draws the characters and backgrounds, creates music and sound effects, syncs the captions to the voice, and creates the video. It runs on your computer, without using up your plan.
+- **🔌 External service:** None is required. The synthetic voice is optional and only works with a service compatible with inemavox. Using a different one? Generate the audio files separately; it may charge you.
+
 ## What’s in the kit
 
 This kit helps you turn a topic and your recorded voice into a story short, with characters and captions, without showing your face and without a video editor. Here’s what you get:

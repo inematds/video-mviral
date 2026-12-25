@@ -46,6 +46,14 @@ Use só a minha assinatura, sem serviço pago por fora. Não copie personagem, c
 - Não traz todo cenário pronto. Lugar novo (um navio, por exemplo) a IA precisa desenhar em código.
 - Ainda não foi testado em Windows nem em Mac.
 
+## Quanto custa
+
+O guia e o kit são grátis. Você precisa da assinatura do Codex ou do Claude Code, paga à parte; confira o preço no site oficial. Com a sua voz gravada, o kit não cobra por uso: o vídeo é gerado no seu computador, e o que se gasta é o limite do seu plano.
+
+- **🧠 IA:** Pesquisa o caso, escreve as falas, monta as cenas e corrige o que você pedir. Cada pedido gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Desenha bonecos e cenários, cria música e ruídos, acerta a legenda com a voz e gera o vídeo. Roda no seu computador, sem gastar o plano.
+- **🔌 Serviço externo:** Nenhuma é obrigatória. A voz sintética é opcional e só funciona com serviço compatível com o inemavox. Usou outro? Gere os áudios por fora; ele pode cobrar.
+
 ## O que vem no kit
 
 Este kit serve para transformar um tema e a sua voz gravada num vídeo curto de história, com bonecos e legenda, sem mostrar o rosto e sem editor de vídeo. Para isso, você recebe:
